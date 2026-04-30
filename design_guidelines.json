@@ -1,0 +1,124 @@
+{
+  "theme": "Dark",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "colors": {
+    "background": "#000000",
+    "surface": "#0A0A0A",
+    "surface_elevated": "#141414",
+    "primary": "#FFFFFF",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#AFAFAF",
+    "border": "rgba(255, 255, 255, 0.1)",
+    "border_hover": "rgba(255, 255, 255, 0.3)"
+  },
+  "typography": {
+    "headings_font": "Cabinet Grotesk",
+    "body_font": "Inter",
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl md:text-7xl font-bold tracking-tighter leading-none",
+      "h2": "text-4xl sm:text-5xl font-semibold tracking-tight",
+      "h3": "text-2xl sm:text-3xl font-medium tracking-tight",
+      "body": "text-base sm:text-lg leading-relaxed text-[#AFAFAF]",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em] text-[#AFAFAF]"
+    }
+  },
+  "spacing_scale": {
+    "section_y": "py-24 md:py-32 lg:py-48",
+    "gap_grid": "gap-8 md:gap-12 lg:gap-16",
+    "card_padding": "p-8 md:p-12"
+  },
+  "motion_system": {
+    "curves": {
+      "cinematic": "[0.16, 1, 0.3, 1]",
+      "expo": "[0.87, 0, 0.13, 1]"
+    },
+    "duration": {
+      "fast": "0.3s",
+      "medium": "0.6s",
+      "slow": "1.2s"
+    },
+    "patterns": {
+      "fade_translate_up": {
+        "initial": { "opacity": 0, "y": 40 },
+        "whileInView": { "opacity": 1, "y": 0 },
+        "viewport": { "once": true, "margin": "-10%" }
+      }
+    }
+  },
+  "media_urls": {
+    "hero_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/f9ba8fcb-de6f-462e-bb4a-aa9c9b6c9a4a/images/56a592bc3f64b86088e146a972dfeea71ea204b3995a15e7d1d418fb3de3b7cb.png",
+      "description": "Abstract 3D geometric shapes for hero background"
+    },
+    "pipeline_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/f9ba8fcb-de6f-462e-bb4a-aa9c9b6c9a4a/images/652500b59ab55f113ecd88b9425674bca17adf79b8e4e4b44e93552d8e7f3987.png",
+      "description": "Abstract dark grid for 3D pipeline background if needed as texture"
+    },
+    "founder_portrait": {
+      "url": "https://images.unsplash.com/photo-1764545973653-94c40d993495?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3NzQ1NDMxOHww&ixlib=rb-4.1.0&q=85",
+      "description": "Portrait of founder Vikas Pandey"
+    },
+    "case_study_1": {
+      "url": "https://images.pexels.com/photos/10620268/pexels-photo-10620268.jpeg",
+      "description": "Legal/Professional consulting case study image"
+    },
+    "case_study_2": {
+      "url": "https://images.unsplash.com/photo-1734094546615-045bf5f7ea0e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwxfHxzdXJnZXJ5JTIwZGFyayUyMHJvb20lMjBtZWRpY2FsfGVufDB8fHx8MTc3NzU1MDMwMnww&ixlib=rb-4.1.0&q=85",
+      "description": "Healthcare consulting case study image"
+    },
+    "premium_environment": {
+      "url": "https://images.unsplash.com/photo-1753751375630-73dbb5c62306?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBjb3Jwb3JhdGUlMjBvZmZpY2UlMjBkYXJrfGVufDB8fHx8MTc3NzU1MDMxOXww&ixlib=rb-4.1.0&q=85",
+      "description": "Premium dark corporate office environment"
+    }
+  },
+  "component_blueprints": {
+    "navigation": {
+      "layout": "Fixed top, w-full, z-50",
+      "styling": "backdrop-blur-xl bg-black/60 border-b border-white/10",
+      "elements": "Logo left, Links center (hidden on mobile), CTA right"
+    },
+    "hero": {
+      "layout": "min-h-screen relative flex flex-col justify-center pt-24",
+      "styling": "overflow-hidden",
+      "elements": "Background image with bg-black/40 overlay. Large H1 text left-aligned or centered. Parallax depth on scroll."
+    },
+    "section_reveals": {
+      "instructions": "All sections must use Framer Motion for entrance. No bounce, use [0.16, 1, 0.3, 1] easing, 0.8s duration, y: 40 translate up, opacity 0 to 1."
+    },
+    "3d_pipeline_scene": {
+      "layout": "Container h-[400vh] to allow scroll. Sticky child h-screen top-0 overflow-hidden.",
+      "libraries": "@react-three/fiber, @react-three/drei, framer-motion",
+      "instructions": "Use Three.js for a cinematic pipeline visualization. Render floating abstract nodes representing stages: Attention, Trust, Enquiry, Follow-up, Consultation, Conversion. Connect them with lines. As user scrolls, use framer-motion's useScroll to animate the active stage highlight and move the camera/nodes. Overlay HTML text via absolute positioning that fades in based on scroll progress.",
+      "background": "matte black with subtle ambient lighting"
+    },
+    "case_study_cards": {
+      "layout": "Grid cols-1 md:cols-2 gap-8",
+      "styling": "bg-[#0A0A0A] border border-white/10 p-8 flex flex-col group overflow-hidden cursor-pointer",
+      "elements": "Image container with overflow hidden (image scales on hover), overline tag, large title text-2xl, subtle arrow icon moving right on hover."
+    },
+    "founder_section": {
+      "layout": "Grid cols-1 md:grid-cols-12 gap-12 items-center",
+      "styling": "py-32",
+      "elements": "Image col-span-12 md:col-span-5 with grayscale filter. Text col-span-12 md:col-span-7 with Cabinet Grotesk large quote and bio."
+    },
+    "contact_form": {
+      "layout": "Max-w-2xl mx-auto bg-[#0A0A0A] p-8 md:p-12 border border-white/10",
+      "styling": "Shadcn inputs heavily customized. bg-black text-white border-white/20 focus:border-white focus:ring-0.",
+      "elements": "Name, Email, Company, Revenue Range (Select), Message. Submit button white bg, black text."
+    },
+    "footer": {
+      "layout": "py-32 border-t border-white/10 text-center flex flex-col items-center",
+      "elements": "Massive text 'FUNDAMENTAL' at text-[10vw] Cabinet Grotesk leading-none font-bold text-white. Links grid above it."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use ONLY HTML/Tailwind for structural layout and Framer Motion for animations.",
+    "Use @react-three/fiber and @react-three/drei for the 3D pipeline section. Must be an interactive 3D scene driven by scroll.",
+    "Do NOT use 'Inter' for headings. Use 'Cabinet Grotesk' via Fontshare CDN (https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400,900&display=swap) or @fontsource/outfit. Use Inter for body text.",
+    "Use Lucide-React icons. If client/sponsor logos are needed, use Lucide geometric icons (Hexagon, Triangle, Box) as stylized minimalist logos.",
+    "Do NOT use purely black (#000000) for surfaces unless it's the main background. Use #0A0A0A for cards with border-white/10.",
+    "No generic drop shadows. Use crisp 1px borders instead.",
+    "Ensure the contact form connects to a mock/real MongoDB backend flow if required.",
+    "Add data-testid attributes to all interactive elements."
+  ]
+}
